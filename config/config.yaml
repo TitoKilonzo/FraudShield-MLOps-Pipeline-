@@ -1,0 +1,56 @@
+app:
+  name: "FraudShield MLOps"
+  version: "1.0.0"
+  environment: "development"
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 4
+  reload: true
+
+redis:
+  host: "localhost"
+  port: 6379
+  db: 0
+  ttl_seconds: 86400        # 24h TTL for user transaction windows
+  use_fake: true             # Set false when real Redis is running
+
+kafka:
+  bootstrap_servers: "localhost:9092"
+  topic_transactions: "raw-transactions"
+  topic_scored: "scored-transactions"
+  topic_alerts: "fraud-alerts"
+  consumer_group: "fraud-detection-group"
+  use_simulation: true       # Set false when Kafka is running
+
+mlflow:
+  tracking_uri: "mlruns"
+  experiment_name: "fraud-detection"
+  model_registry_name: "FraudDetector"
+
+model:
+  algorithm: "xgboost"       # options: xgboost, random_forest
+  threshold: 0.5
+  retrain_interval_hours: 24
+  min_samples_for_drift: 1000
+
+features:
+  window_hours: 24
+  min_history_size: 2
+
+data:
+  n_samples: 50000
+  fraud_ratio: 0.015         # 1.5% fraud rate (realistic)
+  random_state: 42
+
+monitoring:
+  drift_threshold: 0.1
+  alert_email: "alerts@fraudshield.io"
+  prometheus_port: 9090
+  dashboard_port: 8050
+
+performance:
+  latency_target_ms: 100
+  throughput_target_tps: 1000
+  false_positive_target: 0.05

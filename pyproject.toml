@@ -1,0 +1,9 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-v --tb=short"
+timeout = 120
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
